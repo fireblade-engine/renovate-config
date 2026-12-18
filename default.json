@@ -1,6 +1,12 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "fireblade-engine default: recommended base, dependencies label, quiet notifications, plain commit messages without Conventional Commits prefixes.",
+  "description": [
+    "Apply label `dependencies` to PRs.",
+    "Use plain commit messages without Conventional Commits prefixes.",
+    "Do not warn about PRs that were closed without merging.",
+    "Do not warn about PRs that were edited.",
+    "Do not warn when automerging a branch fails."
+  ],
   "extends": [
     "config:recommended"
   ],
