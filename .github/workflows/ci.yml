@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Validate every config file
+        run: |
+          shopt -s nullglob
+          files=(*.json)
+          [ ${#files[@]} -gt 0 ] || { echo "no JSON files found"; exit 1; }
+          for f in "${files[@]}"; do
+            echo "::group::$f"
+            jq -e . "$f" > /dev/null
+            # Unpinned on purpose: always check against the current Renovate, as the hosted app runs it.
+            npx --yes --package renovate -- renovate-config-validator --strict --no-global "$f"
+            echo "::endgroup::"
+          done
