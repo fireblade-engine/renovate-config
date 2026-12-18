@@ -31,3 +31,5 @@ The dependency repositories (`swift-*`) use `github>fireblade-engine/shared-acti
 ```sh
 npx --yes --package renovate -- renovate-config-validator --strict default.json
 ```
+
+The `Validate` check runs this for every `*.json` file in the repository root (plus a `jq` well-formedness check) on every pull request and on `main`. It uses the current Renovate release, so a preset that the hosted app would reject fails the check.
